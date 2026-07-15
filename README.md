@@ -1,36 +1,67 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# JN Jewellers — jnjewellers.com
 
-## Getting Started
+Marketplace-style jewellery e-commerce built with **Next.js**, **TypeScript**, and **Tailwind CSS**.
 
-First, run the development server:
+## Features
+
+- Amazon / Flipkart–style header, search, category nav, cart badge
+- Product catalogue with filters (price, metal, occasion, rating, stock)
+- Sort, pagination-ready query layer, category & product detail pages
+- Cart (persisted) + demo checkout
+- SEO metadata for jnjewellers.com
+- Scalable data layer (`src/lib/products.ts`) — swap for DB/API later
+
+## Local development
 
 ```bash
+cd ~/jnjewellers
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Production build
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run build
+npm start
+```
 
-## Learn More
+## Deploy & connect jnjewellers.com
 
-To learn more about Next.js, take a look at the following resources:
+### Option A — Vercel (recommended)
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+1. Push this repo to GitHub.
+2. Import the project at [vercel.com](https://vercel.com) → Deploy.
+3. In Vercel → Project → **Settings → Domains** → add `jnjewellers.com` and `www.jnjewellers.com`.
+4. At your domain registrar, set DNS:
+   - **A** record for `@` → `76.76.21.21` (Vercel)
+   - **CNAME** for `www` → `cname.vercel-dns.com`
+5. Wait for SSL (automatic on Vercel).
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### Option B — CLI
 
-## Deploy on Vercel
+```bash
+npx vercel login
+npx vercel --prod
+npx vercel domains add jnjewellers.com
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Scaling next steps
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+| Area        | Next integration              |
+|------------|--------------------------------|
+| Catalogue  | Postgres / Prisma / Shopify   |
+| Search     | Algolia or Meilisearch        |
+| Payments   | Razorpay / Stripe             |
+| Auth       | NextAuth / Clerk              |
+| Images     | Cloudinary / S3 + CDN         |
+| Inventory  | Admin CMS + webhooks          |
+
+## Stack
+
+- Next.js App Router
+- Zustand cart (localStorage)
+- Lucide icons
+- Tailwind CSS v4
